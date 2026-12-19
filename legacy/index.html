@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mermade</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Recursive:wght,CASL,MONO@300..900,0,0&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <button id="sidebar-toggle" class="icon-btn" title="Toggle explorer" aria-label="Toggle explorer">☰</button>
+      <a class="logo" href="#">mermade</a>
+      <nav class="tabs">
+        <button class="tab active" type="button">Code</button>
+      </nav>
+      <div class="actions">
+        <button id="docs-btn" title="Open documentation">Docs</button>
+        <button id="new-btn" title="New document">New</button>
+        <button id="open-btn">Open</button>
+        <button id="save-btn">Save</button>
+        <button id="save-as-btn">Save As</button>
+        <span id="filename" class="filename">untitled.mmd</span>
+      </div>
+    </header>
+
+    <div class="examples">
+      <span class="examples-label">Examples</span>
+      <div id="examples-list" class="examples-list"></div>
+    </div>
+
+    <div id="error-bar" class="error-bar hidden"></div>
+
+    <main>
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Explorer</span>
+          <button id="refresh-btn" class="icon-btn" title="Refresh tree" aria-label="Refresh tree">⟳</button>
+          <button id="open-folder-btn" title="Open a folder">Open Folder</button>
+        </div>
+        <div id="file-tree" class="file-tree">
+          <p class="tree-empty">No folder open.</p>
+        </div>
+      </aside>
+      <div class="gutter" id="gutter-sidebar" title="Drag to resize"></div>
+
+      <div id="split">
+        <textarea id="editor" spellcheck="false"></textarea>
+        <div class="gutter" id="gutter-split" title="Drag to resize"></div>
+        <div class="preview-pane">
+          <div id="preview-viewport">
+            <div id="preview"></div>
+          </div>
+          <div class="preview-toolbar">
+            <button id="zoom-out" title="Zoom out">−</button>
+            <button id="zoom-reset" title="Reset view">Reset</button>
+            <button id="zoom-in" title="Zoom in">+</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="docs-modal" class="docs-modal hidden">
+      <div class="docs-modal-box">
+        <div class="docs-modal-header">
+          <span id="docs-title">Documentation</span>
+          <a id="docs-open-external" href="#" target="_blank" rel="noopener noreferrer">Open in browser ↗</a>
+          <button id="docs-close" title="Close">×</button>
+        </div>
+        <iframe id="docs-frame" title="Mermaid documentation"></iframe>
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

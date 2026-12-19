@@ -1,0 +1,12 @@
+services:
+  mermade:
+    build: .
+    container_name: mermade
+    restart: unless-stopped
+    # Bound to localhost only: Tailscale (`tailscale serve`) is the way in,
+    # so the app is reachable from your tailnet over HTTPS and nowhere else.
+    ports:
+      - "127.0.0.1:8090:8080"
+    volumes:
+      # Your projects, as plain folders of .mmd / .md files.
+      - ./data:/data
